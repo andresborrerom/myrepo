@@ -38,7 +38,8 @@ Responde SOLO con JSON válido, en español, con esta forma:
 
 const body = {
   contents: [{ parts: [
-    ...(referencia ? [{ inlineData: { mimeType: 'video/mp4', data: (await readFile(referencia)).toString('base64') } }] : []),
+    ...(referencia ? [{ text: 'VIDEO MODELO (solo para comparar calidad, NO lo audites):' }, { inlineData: { mimeType: 'video/mp4', data: (await readFile(referencia)).toString('base64') } }] : []),
+    { text: 'VIDEO A AUDITAR (todos los segundos que reportes cuentan desde el inicio de ESTE video, que empieza en 0):' },
     { inlineData: { mimeType: 'video/mp4', data: (await readFile(video)).toString('base64') } },
     { text: instrucciones },
   ] }],
