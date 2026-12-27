@@ -4,6 +4,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const [video, guionPath, salida] = process.argv.slice(2);
+// Opcional: AUDITOR_REFERENCIA=<video.mp4> para comparar contra un video modelo de calidad.
+const referencia = process.env.AUDITOR_REFERENCIA;
 if (!video || !guionPath) { console.error('Uso: node auditor.mjs <video.mp4> <guion.json> [salida.json]'); process.exit(1); }
 const MODEL = process.env.AUDITOR_MODEL || 'gemini-pro-latest';
 const guion = JSON.parse(await readFile(guionPath, 'utf8'));
@@ -11,6 +13,9 @@ const guion = JSON.parse(await readFile(guionPath, 'utf8'));
 const instrucciones = `Eres el auditor de calidad de Barkademy, una serie de Reels con mascotas foto-realistas que hablan.
 Mira y ESCUCHA el video completo. Compáralo con el guion. Sé estricto y concreto: reporta solo lo que realmente ves y oyes.
 Si algo no se alcanza a oír o ver, dilo en vez de suponerlo.
+Eres exigente: 7 significa 'pasable pero con fallas visibles', 9 significa 'listo para publicar'. Aprueba SOLO si todos los puntajes son 8 o más.
+Revisa toma por toma: bocas que no se mueven o se mueven sin sonido, cambios de aspecto del personaje entre tomas (pelo, orejas, tamaño, color), saltos de continuidad entre cortes (posición, fondo, luz), movimientos borrosos o deformes, miradas que no coinciden, ritmo del chiste, silencios muertos, volumen desigual entre tomas.
+${referencia ? 'El PRIMER video es el modelo de calidad a igualar (otra serie, otros personajes). El SEGUNDO video es el que auditas. Compara realismo, actuación de voz, sincronía de labios, ritmo y edición contra el modelo.' : ''}
 
 GUION ESPERADO:
 ${JSON.stringify(guion, null, 1)}
@@ -24,6 +29,8 @@ Responde SOLO con JSON válido, en español, con esta forma:
  "consistencia_visual": [{"personaje": "", "problema": "", "segundo": seg}],
  "imagen": {"iluminacion": "", "encuadre": "", "artefactos": ""},
  "puntajes_1_a_10": {"voces": 0, "tiempos": 0, "sincronizacion_labios": 0, "parecido_personajes": 0, "humor_y_claridad": 0},
+ "comparacion_con_modelo": {"en_que_es_peor": [""], "en_que_iguala_o_supera": [""]},
+ "fallas_por_toma": [{"toma": 1, "de": seg, "a": seg, "fallas": [""], "gravedad": "alta|media|baja"}],
  "veredicto": "aprobar|repetir",
  "problemas_principales": ["máximo 4, del más grave al menos grave"],
  "mejoras": [{"problema": "", "cambio_concreto_en_el_prompt_o_proceso": ""}]
@@ -31,6 +38,7 @@ Responde SOLO con JSON válido, en español, con esta forma:
 
 const body = {
   contents: [{ parts: [
+    ...(referencia ? [{ inlineData: { mimeType: 'video/mp4', data: (await readFile(referencia)).toString('base64') } }] : []),
     { inlineData: { mimeType: 'video/mp4', data: (await readFile(video)).toString('base64') } },
     { text: instrucciones },
   ] }],
