@@ -1,0 +1,19 @@
+[Script Info]
+PlayResX: 720
+PlayResY: 1280
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: D,DejaVu Sans,40,&H00FFFFFF,&H00000000,&H00000000,1,1,4,0,2,40,40,170
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.50,0:00:02.40,D,Africa. Your vet is a criminal.
+Dialogue: 0,0:00:02.70,0:00:04.70,D,Doctor Steve? No way!
+Dialogue: 0,0:00:04.70,0:00:06.95,D,Doctor Steve gives me cheese.
+Dialogue: 0,0:00:07.20,0:00:09.20,D,Oh, he gave me cheese too.
+Dialogue: 0,0:00:09.20,0:00:11.20,D,And while I was chewing...
+Dialogue: 0,0:00:11.20,0:00:13.00,D,he took my temperature.
+Dialogue: 0,0:00:13.50,0:00:17.26,D,So? Every vet\Ntakes your temperature.
+Dialogue: 0,0:00:17.36,0:00:18.95,D,Not from the front,\Nhe didn't!
+Dialogue: 0,0:00:19.70,0:00:21.71,D,Wait. There's a front?
+Dialogue: 0,0:00:22.26,0:00:25.89,D,Africa... how often\Ndo you see this guy?
+Dialogue: 0,0:00:26.19,0:00:28.96,D,Twice a week.\NI'm not even sick.
